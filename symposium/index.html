@@ -5,26 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Where the Body Meets the World: Advancing the Study of Peripersonal Space in Consciousness Research</title>
   <style>
-    html { color-scheme: light dark; }
+    html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-block-start: 1rem; }
     body { margin: 0; font: 1.0625rem/1.6 Georgia, serif; }
-    main { max-inline-size: 70ch; margin-inline: auto; padding: 2.5rem 1rem 3.5rem; overflow-wrap: break-word; }
+    .page-layout { display: grid; grid-template-columns: 10rem minmax(0, 70ch); align-items: start; gap: 2rem; max-inline-size: calc(70ch + 12rem); margin-inline: auto; padding-inline: 1rem; }
+    main { min-inline-size: 0; padding-block: 2.5rem 3.5rem; overflow-wrap: break-word; }
+    .page-menu { position: sticky; inset-block-start: 1rem; z-index: 1; margin-block-start: 2.5rem; background: Canvas; }
+    .page-menu details { max-block-size: calc(100dvh - 2rem); overflow-y: auto; }
+    .page-menu ul { list-style: none; margin: 0; padding: 0; }
+    .page-menu summary, .page-menu a { display: flex; align-items: center; min-block-size: 2.75rem; padding: .25rem .625rem; box-sizing: border-box; font-size: 1rem; line-height: 1.5; }
+    .page-menu summary { gap: .625rem; cursor: pointer; }
+    .page-menu summary::-webkit-details-marker { display: none; }
+    .page-menu summary::before { content: ''; flex: 0 0 .4375rem; block-size: .4375rem; border-inline-end: 1px solid; border-block-end: 1px solid; transform: rotate(-45deg); }
+    .page-menu details[open] summary::before { transform: rotate(45deg); }
+    .page-menu a { color: inherit; text-underline-offset: .15em; }
+    .menu-label { flex: 1; min-inline-size: 0; min-block-size: var(--measured-label-height, 0px); overflow-wrap: break-word; }
+    .page-menu :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    #top { scroll-margin-block-start: 2.5rem; }
     h1, h2, h3 { line-height: 1.2; }
     h1 { font-size: clamp(1.85rem, 4vw, 2.55rem); margin-block: .5em; }
     h2 { font-size: 1.5rem; margin-block: 1.65em .55em; }
     h3 { font-size: 1.2rem; margin-block: 1.25em .4em; }
     p { margin-block: .55em 1em; }
+    @media (max-width: 48rem), (max-height: 22rem) {
+      html { scroll-padding-block-start: calc(var(--menu-trigger-height, 3rem) + 1rem); }
+      .page-layout { display: block; max-inline-size: 70ch; }
+      .page-menu { inset-block-start: 0; margin-block-start: 0; border-block-end: 1px solid GrayText; }
+      main { padding-block-start: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
+  <script type="module" src="./menu.js"></script>
 </head>
 <body>
+<div class="page-layout">
+<nav class="page-menu" aria-label="Symposium sections">
+  <details>
+    <summary><span class="menu-label">Menu</span></summary>
+    <ul>
+      <li><a href="#top"><span class="menu-label">Back to top</span></a></li>
+      <li><a href="#keywords"><span class="menu-label">Keywords</span></a></li>
+      <li><a href="#summary"><span class="menu-label">Summary</span></a></li>
+      <li><a href="#talks"><span class="menu-label">Talks</span></a></li>
+      <li><a href="#schedule"><span class="menu-label">Schedule</span></a></li>
+    </ul>
+  </details>
+</nav>
 <main>
-<header>
+<header id="top" tabindex="-1">
   <p>ASSC30 symposium proposal · Beijing, China · 16–19 June 2027</p>
   <h1>Where the Body Meets the World: Advancing the Study of Peripersonal Space in Consciousness Research</h1>
   <p><strong>Proposed organizer and chair</strong><br>Andrea Serino, MySpace Lab, Lausanne University Hospital and University of Lausanne, Switzerland</p>
 </header>
 
 <section>
-<h2>Keywords</h2>
+<h2 id="keywords" tabindex="-1">Keywords</h2>
 <ul>
   <li>Self-Awareness &amp; Bodily Experience, including Embodiment &amp; Body Ownership</li>
   <li>Interoception &amp; Consciousness</li>
@@ -34,27 +70,26 @@
 </section>
 
 <section>
-<h2>Symposium summary</h2>
+<h2 id="summary" tabindex="-1">Symposium summary</h2>
 <p>A change in how close the world feels could arise from the visual cues available for judging distance, from how the brain integrates signals near the body, or from a shift in where the person experiences themselves to be. These possibilities are hard to distinguish when studies of bodily consciousness rely on a single measure. This symposium examines what four approaches can establish about peripersonal space, the space immediately around the body that supports interaction with the environment. The talks span wakefulness and sleep, breath-coupled virtual reality, disorders of consciousness, and recalled near-death experiences.</p>
 <h3>General scientific interest</h3>
 <p>The symposium asks which aspects of bodily self-consciousness can be inferred from near-body multisensory responses and which require evidence about action or experience. This matters to researchers who interpret a change in perceived distance, tactile facilitation, or neural activity as a change in how the self is situated in space. The panel will identify where these measures might converge and what a divergence would tell us about the mechanisms involved.</p>
 <h3>Complementarity of talks</h3>
-<p>Serino presents an EEG-based peripersonal-space index acquired without a trial-by-trial behavioral response. Chellali shows how manipulating visual cues changes estimates of distance within reach, providing a way to check what the virtual scene itself contributes. Fejer presents PPS Kit for specifying audio-tactile experiments and uses breath-coupled virtual reality to motivate a test of whether altered spatial experience changes near-body multisensory processing. Lerner reconstructs the visual spaces described in near-death experiences, including cases where experienced self-location shifts relative to the body. Together the talks connect neural responses, visually guided action, and first-person spatial experience.</p>
+<p>Serino’s proposed talk concerns an EEG-based peripersonal-space index acquired without a trial-by-trial behavioral response. Fejer presents PPS Kit for specifying audio-tactile experiments and uses breath-coupled virtual reality to motivate a test of whether altered spatial experience changes near-body multisensory processing. Lerner reconstructs the visual spaces described in near-death experiences, including cases where experienced self-location shifts relative to the body. These contributions connect neural responses and experimental measures of near-body interaction with first-person spatial experience.</p>
 <h3>Timeliness and importance</h3>
 <p>Recent work shows that a passive audio-tactile EEG index varies across sleep states and is associated with clinical measures in disorders of consciousness. At the same time, bioresponsive virtual reality allows researchers to manipulate the relation between an internal bodily signal and the surrounding visual scene. This makes a specific cross-method test possible: when experimentally changing the relation between breath and visual space alters the experience of space, does it also change how stimulus distance shapes audio-tactile responses? The session will discuss the controls and shared protocol details needed to interpret that comparison.</p>
 <h3>Panel inclusivity</h3>
-<p>The proposed panel brings together doctoral and established researchers working in cognitive psychology, clinical neuroscience, robotics, and neurophenomenology. The speakers are based at institutions in China, Germany, Israel, and Switzerland. The chair will ask each speaker to explain their main measure in terms accessible across disciplines. Spatial diagrams and demonstrations will be described aloud, and the discussion will invite questions from researchers at all career stages.</p>
+<p>The proposed panel brings together doctoral and established researchers working in cognitive psychology, clinical neuroscience, and neurophenomenology. The named speakers are based at institutions in Germany, Israel, and Switzerland. The chair will ask each speaker to explain their main measure in terms accessible across disciplines. Spatial diagrams and demonstrations will be described aloud, and the discussion will invite questions from researchers at all career stages.</p>
 </section>
 
 <section>
-<h2>Proposed talks</h2>
+<h2 id="talks" tabindex="-1">Proposed talks</h2>
 <h3>A No-Report Index of Peripersonal Space Across States of Consciousness</h3>
 <p><strong>Andrea Serino</strong><br>MySpace Lab, Lausanne University Hospital and University of Lausanne, Lausanne, Switzerland</p>
-<p>How can we assess body-centered multisensory processing when a person cannot provide a response? Passive audio-tactile stimulation paired with electroencephalography (EEG) provides a way to probe peripersonal space without a trial-by-trial report. Sounds are presented at different distances from the body, with and without concurrent touch. The peripersonal-space index captures how the neural response to combining sound and touch differs between near and far locations. Bertoni and colleagues found a high-beta EEG index during wakefulness and during sleep episodes classified as dreaming, with no reliable index in episodes classified as dreamless. The classifications used reports collected after awakening. In 72 patients with disorders of consciousness, the index was associated with behavioral assessments and predicted recovery at discharge in the study sample. The talk will discuss what this measure can establish about state-dependent multisensory processing and how to test its value for assessing consciousness in unresponsive patients.</p>
+<p>Abstract to be submitted.</p>
 
-<h3>Seeing Within Reach: Visual Cues and Open-Loop Pointing in Virtual Reality</h3>
-<p><strong>Ryad Chellali</strong><br>Nanjing Tech University, Nanjing, China</p>
-<p>Hand movements directed toward a virtual object depend on how the display conveys its distance. In two head-mounted display experiments, participants judged the distance of spheres by pointing without seeing their hand. The experiments compared a dark scene, a wireframe scene, and a textured, illuminated room. When apparent target size was held constant, pointing was more accurate in the cue-rich room. When apparent target size varied with distance, judgments differed across individuals. These findings from Naceri, Chellali, and Hoinville clarify what an action-based measure can reveal about perceived depth within reach. The talk will discuss how to calibrate scene geometry and visual cues before asking whether a manipulation of bodily experience changes how people perceive or act on nearby space in virtual reality.</p>
+<h3>Speaker to be confirmed</h3>
+<p>Abstract to be submitted.</p>
 
 <h3>PPS Kit: Designing Audio-Tactile Experiments for Peripersonal Space Research</h3>
 <p><strong>George Fejer</strong><br>University of Konstanz, Konstanz, Germany</p>
@@ -66,12 +101,12 @@
 </section>
 
 <section>
-<h2>Proposed two-hour schedule</h2>
+<h2 id="schedule" tabindex="-1">Proposed two-hour schedule</h2>
 <p>Minutes from session start</p>
 <ul>
   <li>00–05 Andrea Serino introduces the session and its common question</li>
   <li>05–27 Andrea Serino, no-report audio-tactile EEG index</li>
-  <li>27–49 Ryad Chellali, visual depth cues and open-loop pointing</li>
+  <li>27–49 Speaker to be confirmed</li>
   <li>49–71 George Fejer, PPS Kit and breath-coupled virtual reality</li>
   <li>71–93 France Lerner, spatial reconstructions of near-death experiences and MIST</li>
   <li>93–120 Moderated panel and audience discussion</li>
@@ -79,5 +114,6 @@
 <p>Each speaker has 18 minutes to present and four minutes for questions. The closing discussion asks how to test when a change in experienced space accompanies a change in near-body multisensory responses.</p>
 </section>
 </main>
+</div>
 </body>
 </html>
